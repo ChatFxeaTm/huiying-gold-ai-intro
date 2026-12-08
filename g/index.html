@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Huiying Quant Gold Basis Strategy for MT4. Explore paired execution, executable spreads and transaction costs.">
+<title>Huiying Quant · Gold Basis Strategy</title>
+<style>
+:root{--bg:#090b0c;--panel:#0f1213;--line:#293031;--text:#eee9de;--muted:#a2a9a5;--gold:#e4bf70;--teal:#68d1b8;--red:#ef9a90;--eagle:url("data:image/jpeg;base64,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");--serif:Georgia,"Noto Serif CJK SC","Songti SC",SimSun,serif;--mono:"Cascadia Mono","IBM Plex Mono",Consolas,monospace;--body:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text);scroll-behavior:smooth}body{margin:0;font-family:var(--body);font-size:15px;line-height:1.65}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:4px}::selection{background:var(--gold);color:#111}.wrap{width:min(1208px,calc(100% - 92px));margin-inline:auto}.top{border-bottom:1px solid var(--line);background:#090b0cf5}.top-in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;letter-spacing:.12em;font-weight:700;font-size:13px}.mark{display:block;width:31px;height:31px;background:var(--eagle) center/contain no-repeat}.nav{display:flex;gap:34px;font-size:13px;color:var(--muted)}.nav a:hover,.foot a:hover{color:var(--gold)}.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 50%,#1d180e 0,transparent 55%),linear-gradient(145deg,#0c1011 0,#090b0c 55%)}.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.125fr) minmax(0,.875fr);min-height:555px;align-items:center;gap:28px;padding:52px 0 68px}.hero-copy{position:relative;z-index:2}.eyebrow{color:var(--gold);font:12px/1.5 var(--mono);letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:26px;height:1px;background:var(--gold);margin-right:10px;vertical-align:4px}.hero h1{font:400 clamp(54px,7.7vw,108px)/.98 var(--serif);letter-spacing:-.07em;margin:27px 0 24px;text-wrap:balance}.hero h1 span{display:block}.hero h1 .tone{color:var(--gold)}html[lang="zh-CN"] .hero h1{font-size:clamp(47px,6.7vw,87px);line-height:1.12;letter-spacing:-.047em}html[lang="zh-CN"] .hero h1 span+span{margin-top:4px}.lede{max-width:509px;color:#c1c4ba;font-size:17px;margin:0 0 30px;text-wrap:pretty}.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.primary{display:inline-flex;align-items:center;gap:22px;border:1px solid #ddba70;background:var(--gold);color:#16130b;padding:11px 15px;font-size:13px;font-weight:750}.primary:hover{background:#f4d48d}.secondary{font-size:13px;color:#d1c9b7;border-bottom:1px solid #827044}.strip{border-bottom:1px solid var(--line)}.strip-in{display:grid;grid-template-columns:repeat(3,1fr)}.strip-item{padding:17px 23px;border-left:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px}.strip-item:first-child{border-left:none;padding-left:0}.strip-item:last-child{padding-right:0}.strip-item b{font-family:var(--mono);font-weight:500;color:var(--gold)}.strip-item span{font-size:12px;color:var(--muted);text-align:right}.section{padding:82px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:28px}.section h2{font:400 clamp(37px,5vw,70px)/1.025 var(--serif);letter-spacing:-.055em;margin:11px 0 0;text-wrap:balance}html[lang="zh-CN"] .section h2{font-size:clamp(34px,4.2vw,55px);text-wrap:balance}.section-head p{color:var(--muted);max-width:460px;justify-self:end;margin:0;text-wrap:pretty}.method{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid var(--line);background:var(--panel)}.method-main{padding:26px 30px;border-right:1px solid var(--line)}.method-main h3,.lab-side h3,.proof h3{font:400 28px/1.14 var(--serif);margin:0 0 13px}.method-main p,.proof p{color:var(--muted);margin:0}.method-rows{display:grid}.method-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:15px 22px;border-bottom:1px solid var(--line)}.method-row:last-child{border-bottom:0}.method-row span{color:var(--muted);font-size:13px}.method-row code{color:var(--teal);font:12px var(--mono);text-align:right;overflow-wrap:anywhere}.lab-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);border:1px solid var(--line);background:#0b0e0f}.chart{padding:25px 22px 13px;min-width:0}.chart-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);gap:10px}.chart-top b{color:var(--gold);font:12px var(--mono);font-weight:500}.chart canvas{width:100%;height:272px;display:block}.lab-side{border-left:1px solid var(--line);padding:22px 25px 25px;background:#111515}.mode{display:flex;gap:8px;margin-bottom:18px}.mode button{padding:6px 9px;border:1px solid #3c4846;background:transparent;font-size:12px}.mode button[aria-pressed="true"]{background:#17352e;border-color:#50a792;color:#b2f4e4}.slider{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;margin:0 0 10px;color:#c6ccc2}.slider output{font:13px var(--mono);color:var(--gold)}.slider input{grid-column:1/-1;width:100%;accent-color:var(--gold);height:16px;margin:0}.net{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #43504b;margin-top:15px;padding-top:12px;gap:12px}.net b{font:24px var(--mono);color:var(--teal);white-space:nowrap}.net b.loss{color:var(--red)}.calc-note{color:var(--muted);font-size:12px;margin:9px 0 0}.proof{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:#0d1011}.proof article{padding:25px;border-right:1px solid var(--line)}.proof article:last-child{border-right:none}.proof h3{font-size:23px}.proof p{font-size:14px}.foot{color:var(--muted);font-size:12px;padding:24px 0}.foot .wrap{display:flex;justify-content:space-between;gap:10px;align-items:center}.foot strong{font-family:var(--mono);font-weight:500;letter-spacing:.14em;color:var(--gold)}
+@media(max-width:900px){.wrap{width:calc(100% - 54px)}.hero-in{min-height:475px}.section{padding:64px 0}.strip-item{padding-inline:14px}.chart canvas{height:230px}}
+@media(max-width:680px){.wrap{width:calc(100% - 36px)}.top-in{height:59px;gap:12px}.nav{display:none}.brand{font-size:12px}.mark{width:25px;height:25px}.hero-in{grid-template-columns:1fr;gap:0;padding:45px 0 22px}.hero h1{margin:17px 0 15px;line-height:1.02}.hero-in .lede{font-size:15px;margin-bottom:19px}.strip-item{display:block;padding:11px 9px}.strip-item b,.strip-item span{display:block;text-align:left;font-size:10px;line-height:1.55}.section{padding:49px 0}.section-head,.method,.lab-grid,.proof{grid-template-columns:1fr}.section-head{gap:13px;margin-bottom:17px}.section-head p{justify-self:start;font-size:14px}.method-main{padding:18px;border:0;border-bottom:1px solid var(--line)}.method-row{padding:12px 16px}.chart{padding:17px 13px 7px}.chart canvas{height:185px}.lab-side{border-left:0;border-top:1px solid var(--line);padding:20px 16px}.proof article{border:0;border-bottom:1px solid var(--line);padding:18px}.proof article:last-child{border-bottom:0}.foot .wrap{align-items:flex-start}}
+@media(prefers-reduced-motion:no-preference){.hero-copy{animation:rise .7s both}@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Market preview and bilingual navigation */
+.langbar{display:inline-grid;grid-template-columns:18px auto auto;align-items:center;gap:3px;padding:4px 5px 4px 9px;border:1px solid #4d4534;border-radius:22px;background:linear-gradient(135deg,#27251c,#121715 70%);box-shadow:0 2px 13px #0006,inset 0 1px 0 #f4df9d12;white-space:nowrap}
+.language-icon{width:13px;height:13px;border:1px solid #bc9b62;position:relative;border-radius:50%}
+.language-icon:before{content:"";position:absolute;inset:-1px 3px;border:1px solid #bc9b62;border-radius:50%}
+.language-icon:after{content:"";position:absolute;left:0;right:0;top:5px;border-top:1px solid #bc9b62}
+.lang{display:grid;place-items:center;min-height:28px;min-width:39px;padding:3px 9px;border:1px solid transparent;border-radius:15px;background:transparent;color:#cdc9bb;font:600 11px/1 var(--body);letter-spacing:.055em;transition:color .18s,background .18s,border-color .18s}
+.lang:hover{color:#f6d58d}.lang[aria-pressed="true"]{color:#ffe5a9;border-color:#80673d;background:linear-gradient(145deg,#493a23,#27241b);box-shadow:inset 0 1px 0 #e6bd6728}
+.mark{background-color:#030404;border-radius:5px}
+.hero{background:radial-gradient(ellipse at 82% 42%,#20271e 0,transparent 54%),linear-gradient(145deg,#0d1211 0,#090b0c 57%)}
+.hero-in{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:530px;gap:36px}
+.market{position:relative;min-width:0;width:100%;align-self:center;border:1px solid #454837;border-radius:9px;background:linear-gradient(156deg,#181f1a,#101614 64%,#111714);box-shadow:0 22px 62px #080e0b9c,inset 0 1px 0 #e5ca8024;overflow:hidden}
+.market:before{content:"";height:1px;position:absolute;top:0;left:3%;right:3%;background:linear-gradient(90deg,transparent,#b59653,transparent);pointer-events:none}
+.market-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 17px 13px;border-bottom:1px solid #2e3a31}
+.market-id{display:grid;gap:3px;line-height:1.2}.market-title{font:600 15px var(--body);color:#f0eadd}.market-product{font:10px var(--mono);color:#a9b4a7;letter-spacing:.09em}
+.market-mode{display:flex;align-items:center;gap:6px;color:#d6c7a5;font:10px var(--mono);letter-spacing:.04em;white-space:nowrap}
+.market-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e4bf70;box-shadow:0 0 9px #e5bd727a}
+.market-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 1px}.market-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.market-tab{padding:4px 9px;border:1px solid transparent;border-radius:4px;background:none;color:#aabaaf;font:11px var(--mono);white-space:nowrap}
+.market-tab[aria-pressed="true"]{border-color:#596150;background:#263126;color:#e4e8d1}.market-tab:hover{color:var(--gold)}
+.market-quote{font:500 18px var(--mono);color:#f1d291;font-variant-numeric:tabular-nums;white-space:nowrap}
+.market canvas{display:block;width:100%;height:238px}
+.market-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #303830;padding:9px 16px;color:#a9b4a7;font:10px/1.4 var(--mono)}.market-foot strong{color:#bce4c5;font-weight:400}
+@media(max-width:900px){.hero-in{gap:23px}.market canvas{height:206px}}
+@media(max-width:680px){.hero-in{grid-template-columns:1fr;gap:26px;min-height:0;padding-bottom:26px}.market-top{padding:12px 12px 10px}.market-controls{padding:8px 10px 0}.market canvas{height:174px}.market-foot{padding:8px 11px}.market-quote{font-size:15px}.market-tab{padding:4px 6px}.langbar{grid-template-columns:16px auto auto;padding-left:7px}.lang{min-width:36px;padding-inline:6px}}
+@media(prefers-reduced-motion:no-preference){.market-dot{animation:market-pulse 2.5s ease-out infinite}@keyframes market-pulse{0%,100%{box-shadow:0 0 7px #e5bd727a}50%{box-shadow:0 0 14px #e5bd7297}}}
+
+.entry-rules{margin-top:25px;border:1px solid #3c4237;background:linear-gradient(155deg,#151b17,#0e1212 58%)}
+.entry-head{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;padding:22px 25px;border-bottom:1px solid #344037}
+.entry-head h3{font:400 clamp(24px,3.2vw,39px)/1.1 var(--serif);margin:0}.entry-head p{margin:0;color:var(--muted);font-size:13px;text-wrap:pretty}
+.entry-thresholds{display:grid;grid-template-columns:1fr 1fr}.entry-threshold{padding:17px 23px;border-bottom:1px solid #344037}
+.entry-threshold:first-child{border-right:1px solid #344037}.entry-threshold b{font-weight:650;font-size:13px}.entry-threshold code{display:block;color:var(--gold);font:13px/1.5 var(--mono);margin:6px 0}.entry-threshold p{font-size:13px;color:var(--muted);margin:0}
+.entry-checks{display:grid;grid-template-columns:repeat(3,1fr)}.entry-checks article{padding:16px 20px;border-right:1px solid #344037}.entry-checks article:last-child{border-right:0}.entry-checks h4{font-size:13px;color:var(--teal);margin:0 0 4px;font-weight:650}.entry-checks p{margin:0;color:#b8c0b5;font-size:12px;text-wrap:pretty}
+@media(max-width:680px){.entry-head,.entry-thresholds,.entry-checks{grid-template-columns:1fr}.entry-head{gap:9px;padding:16px}.entry-threshold{padding:13px 16px}.entry-threshold:first-child{border-right:none}.entry-checks article{padding:12px 16px;border-right:0;border-bottom:1px solid #344037}.entry-checks article:last-child{border-bottom:0}}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info-card{background:#111615;border:1px solid #333d35;padding:20px 22px;color:#c4cbbf}
+.info-card h3{margin:0 0 8px;color:var(--text);font:400 24px/1.15 var(--serif)}
+.info-card p{margin:0;font-size:14px}.info-card p+p{margin-top:10px}
+.info-card code{color:var(--gold);font:12px var(--mono)}
+.risk-grid .info-card{border-left-color:#9a664a;background:linear-gradient(135deg,#1e180f,#141715 45%)}
+.risk-note{border:1px solid #7a5940;background:#231c13;color:#f1d6ac;padding:15px 18px;margin-bottom:14px;font-size:14px}
+.chart-caption{margin:8px 0;color:var(--muted);font-size:12px}
+.hero .secondary:last-child{color:#ddb084;border-color:#906846}
+@media(max-width:680px){.info-grid{grid-template-columns:1fr;gap:9px}.info-card{padding:15px 16px}.market-product{font-size:9px}.chart-caption{margin-top:3px}}
+
+/* Let the execution curve occupy the full plot, with a compact calculator. */
+#lab.section{padding-block:54px}
+#lab .section-head{margin-bottom:18px}
+#lab .chart{display:grid;grid-template-rows:auto 226px auto;align-content:start;gap:6px;padding:16px 17px 12px}
+#lab .chart canvas{height:226px;min-height:0}
+#lab .chart-caption{margin:0}
+#lab .lab-side{padding:17px 20px 19px}
+#lab .lab-side h3{margin-bottom:10px}
+#lab .mode{margin-bottom:12px}
+#lab .slider{margin-bottom:8px}
+#lab .net{margin-top:11px;padding-top:9px}
+@media(max-width:680px){
+  #lab.section{padding-block:36px}
+  #lab .chart{grid-template-rows:auto 164px auto;gap:5px;padding:13px 11px 10px}
+  #lab .chart canvas{height:164px}
+  #lab .lab-side{padding:14px 15px 15px}
+}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true"></span><span data-zh="汇鹰量化">HUIYING QUANT</span></a>
+<nav class="nav" aria-label="Page navigation" data-zh-aria="页面导航"><a href="#method" data-zh="策略机制">Strategy</a><a href="#lab" data-zh="价差计算">Spread calculator</a><a href="#setup" data-zh="品种设置">Broker setup</a><a href="#risk" data-zh="风险提示">Risk</a></nav>
+<div class="langbar" role="group" aria-label="Language" data-zh-aria="语言"><span class="language-icon" aria-hidden="true"></span><button class="lang" type="button" data-language="en" aria-pressed="true" lang="en">EN</button><button class="lang" type="button" data-language="zh" aria-pressed="false" lang="zh-CN">简中</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-in">
+<div class="hero-copy"><div class="eyebrow" data-zh="MT4 · 黄金现货 / 期货差价合约">MT4 · GOLD SPOT / FUTURES CFD</div>
+<h1><span data-zh="黄金期现">Gold</span><span class="tone" data-zh="价差策略">Basis strategy</span></h1>
+<p class="lede" data-zh="同步读取两个品种的可成交报价，按等量黄金配对两腿，以扣除成本后的组合净价差管理退出。">Track two executable quotes, match gold exposure across both legs, and manage the pair on its net spread after costs.</p>
+<div class="actions"><a class="primary" href="#lab"><span data-zh="试算期现价差">Explore the spread calculator</span><span aria-hidden="true">↘</span></a><a class="secondary" href="#entry-rules" data-zh="查看开仓条件">See entry rules</a><a class="secondary" href="#risk" data-zh="风险提示">Risk disclosure</a></div></div>
+<div class="market">
+<div class="market-top"><div class="market-id"><span class="market-title" data-zh="黄金行情监视">Gold market monitor</span><span class="market-product" data-zh="黄金现货／期货 CFD">SPOT / GOLD FUTURES CFD</span></div><span class="market-mode"><span class="market-dot" aria-hidden="true"></span><span data-zh="示意行情">SIMULATED FEED</span></span></div>
+<div class="market-controls"><div class="market-tabs" role="group" aria-label="Candlestick instruments" data-zh-aria="K 线品种"><button type="button" class="market-tab" data-market="spot" aria-pressed="true" data-zh="黄金现货">Spot gold</button><button type="button" class="market-tab" data-market="basis" aria-pressed="false" data-zh="期现价差">Gold basis</button></div><output id="marketQuote" class="market-quote"></output></div>
+<canvas id="marketChart" role="img" aria-label="Simulated candlestick chart for spot gold or gold basis" data-zh-aria="黄金现货与期现价差示意 K 线"></canvas>
+<div class="market-foot"><span data-zh="示意 K 线">ILLUSTRATIVE CANDLES</span><strong data-zh="美元 / 盎司">USD PER OZ</strong></div>
+</div>
+</div></section>
+<div class="strip"><div class="wrap strip-in">
+<div class="strip-item"><b data-zh="期货价 − 现货价">Futures − Spot</b><span data-zh="美元／盎司价差">Basis in USD per ounce</span></div>
+<div class="strip-item"><b data-zh="等量盎司">Equal ounces</b><span data-zh="按合约规格配对">Matched exposure</span></div>
+<div class="strip-item"><b data-zh="默认观察">Observe first</b><span data-zh="新开仓需主动启用">New entries require enabling</span></div>
+</div></div>
+<section class="section" id="method"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow" data-zh="成交机制">EXECUTION</div><h2 data-zh="一条价差，两腿成交。">One spread. Two legs.</h2></div><p data-zh="滚动基准跟踪价差。EA 可交易价差收窄和扩大，并在退出时检查两腿订单是否均已处理。">A rolling reference tracks the basis. The EA can trade a narrowing or widening spread and monitor both tickets through exit.</p></div>
+<div class="method"><div class="method-main"><h3 data-zh="按可成交价计算">Read the executable market</h3><p data-zh="按黄金盎司换算两腿手数，核对两边 Bid、Ask 的时效。平仓判断计入库存费、佣金及预留执行成本。">Size each leg in gold ounces. Use a fresh Bid and Ask from both products. Closing P/L includes swaps, commissions and an execution-cost reserve.</p></div>
+<div class="method-rows"><div class="method-row"><span data-zh="做空价差 · 卖黄金期货 CFD，买黄金现货 CFD">Sell the basis · short gold futures CFD, long spot gold CFD</span><code data-zh="期货买价（Bid）− 现货卖价（Ask）">Futures Bid − Spot Ask</code></div><div class="method-row"><span data-zh="做多价差 · 买黄金期货 CFD，卖黄金现货 CFD">Buy the basis · long gold futures CFD, short spot gold CFD</span><code data-zh="期货卖价（Ask）− 现货买价（Bid）">Futures Ask − Spot Bid</code></div><div class="method-row"><span data-zh="组合退出">Close a pair</span><code data-zh="组合净盈亏 ÷ 对冲盎司">Net P/L ÷ hedged ounces</code></div></div></div>
+<div class="entry-rules" id="entry-rules">
+<div class="entry-head"><h3 data-zh="开仓与加仓条件">Entry and add-on rules</h3><p data-zh="原账单显示双向配对和部分重叠持仓。以下阈值是 V1.00 的复刻默认值，原版触发条件仍待报价验证。">The statement shows paired trades in both directions and some overlapping positions. These are V1.00 reconstruction defaults. The original triggers still need quote-based verification.</p></div>
+<div class="entry-thresholds">
+<div class="entry-threshold"><b data-zh="做空价差">Sell the basis</b><code data-zh="期货买价（Bid）− 现货卖价（Ask） ≥ EMA + $1.50">Futures Bid − Spot Ask ≥ EMA + $1.50</code><p data-zh="价差高于基准后，先卖黄金期货 CFD，再买等量黄金现货 CFD。">When the basis is sufficiently high, sell the gold futures CFD first and buy an equal quantity of spot gold.</p></div>
+<div class="entry-threshold"><b data-zh="做多价差">Buy the basis</b><code data-zh="期货卖价（Ask）− 现货买价（Bid） ≤ EMA − $1.25">Futures Ask − Spot Bid ≤ EMA − $1.25</code><p data-zh="价差低于基准后，先买黄金期货 CFD，再卖等量黄金现货 CFD。">When the basis is sufficiently low, buy the gold futures CFD first and sell an equal quantity of spot gold.</p></div>
+</div>
+<div class="entry-checks">
+<article><h4 data-zh="基准和报价">Anchor and quotes</h4><p data-zh="用 120 分钟时间常数更新价差中值 EMA，启动后至少预热 30 分钟。两腿报价最多 5 秒旧、相差最多 3 秒，买卖点差合计不超过 $1.00/盎司。">Smooth the midpoint basis with a 120-minute EMA time constant. Warm up for at least 30 minutes. Quotes can be at most 5 seconds old and 3 seconds apart. Combined bid–ask spreads must be at most $1.00/oz.</p></article>
+<article><h4 data-zh="同向加仓">Same-direction additions</h4><p data-zh="同向信号仍成立，且价差比最近同向组再逆向走至少 $0.75/盎司才加组。1 倍档首组 0.80 手，后续每组 0.50 手，最多 3 组及 180 盎司。">The entry signal must still hold and the basis must move at least $0.75/oz against the last same-direction pair. At 1×, start with 0.80 spot lots and add 0.50 lots per pair, up to 3 pairs and 180 ounces.</p></article>
+<article><h4 data-zh="执行检查">Execution checks</h4><p data-zh="默认观察。开启新开仓并取得交易权限后，还需通过两腿保证金、合约规格和到期检查。补腿失败时先处理已成交的一腿。">Observation is the default. Enable new entries and MT4 trade permission, then pass margin, contract and expiry checks. If the hedge fails, the EA handles the already filled leg first.</p></article>
+</div></div>
+</div></section>
+
+<section class="section" id="setup"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow" data-zh="品种设置与平仓">INSTRUMENTS AND EXIT</div><h2 data-zh="先确认合约，再交易价差。">Match the contracts first.</h2></div><p data-zh="两个报价必须来自适用的黄金交易品种，并采用相同的美元／盎司计价。不同券商的合约大小、交易时间、库存费和到期规则可能不同。">Both products must represent gold in USD per troy ounce. Contract sizes, trading sessions, financing and expiry rules can vary by broker.</p></div>
+<div class="info-grid">
+<article class="info-card"><h3 data-zh="在当前券商填写准确品种名">Use your broker’s exact symbol names</h3><p data-zh="在 MT4 的「市场报价 → 规格」中，分别找到黄金现货 CFD 和黄金期货 CFD。把带后缀的完整品种名填入 EA 的对应参数，并确认两个品种均可交易。">In MT4 Market Watch → Specification, identify a spot gold CFD and a gold futures CFD. Enter each exact broker symbol, including suffixes, in the corresponding EA setting. Confirm that both instruments are tradable.</p><p data-zh="研究账单的 AXPM 示例为现货 XAUUSD.s、期货 GC。其他券商可能使用不同名称，或缺少可配对的黄金期货产品。">In the AXPM reference statement, the spot product was XAUUSD.s and the futures CFD was GC. Other brokers may use different names or offer no compatible futures CFD.</p></article>
+<article class="info-card"><h3 data-zh="按盎司对冲与限制仓量">Match ounces and cap exposure</h3><p data-zh="组合盎司数＝现货手数×现货每手盎司。期货腿手数＝组合盎司数÷期货每手盎司，还要符合券商的最小手数和步长。0.80 手对应 80 盎司，只适用于每手 100 盎司的合约。">Hedged ounces equal spot lots times spot ounces per lot. Divide by futures ounces per lot to size the futures leg, subject to volume limits and lot steps. A 0.80-lot position equals 80 ounces only on a 100-oz contract.</p><p data-zh="按 1 倍档，首组 0.80 手、后续每组 0.50 手，同时最多 3 组，并受 180 盎司上限约束。发现两腿无法等量配对时，本次不开仓。">At 1×, the first pair uses 0.80 spot lots and later pairs use 0.50. Exposure is capped at three open pairs and 180 ounces. An order pair is skipped if equal exposure cannot be represented.</p></article>
+<article class="info-card"><h3 data-zh="按组合净盈亏退出">Exit on net pair P/L</h3><p data-zh="做空价差时，按期货 Bid 卖出期货、按现货 Ask 买入现货；平仓用期货 Ask 和现货 Bid。做多方向相反。组合按实际开仓价和当前反向可成交价计算，加入已记库存费和佣金，并默认预留 $0.10/盎司的退出成本。">A short-basis pair sells futures and buys spot. Closing buys futures back and sells spot. A long-basis pair reverses these legs. The EA values the exit from actual entry fills and the executable reverse quotes, then accounts for accrued swap, commission and a $0.10/oz default close-cost reserve.</p><p data-zh="默认净止盈目标为做空 $1.30/盎司、做多 $0.55/盎司。可以按同向组合管理，多组并存时也允许达标的单组先退。">Default net profit targets are $1.30/oz for short basis and $0.55/oz for long basis. Same-direction pairs can exit together, and an individual qualifying pair can exit first.</p></article>
+<article class="info-card"><h3 data-zh="核对到期日、换月和交易时间">Check expiry, roll and session hours</h3><p data-zh="券商提供有效到期时间时，默认到期前 24 小时停开新组，提前 2 小时尝试退出。券商若不提供有效到期时间，或更换合约后继续使用原代码，需要自行核对规格和换月公告。">When the broker supplies a valid expiry timestamp, the defaults block new entries 24 hours before expiry and attempt an exit within two hours of it. Verify specifications and roll notices if expiry is unavailable or the broker reuses a symbol for the next contract.</p><p data-zh="默认观察模式。确认品种、报价、账户交易权限和两腿保证金后，再在模拟环境中检查开仓、补腿、平仓和回报延迟。">Start in observation mode. Verify the instruments, quotes, account permissions and margin for both legs, then test entry, hedge, close and response handling in a demo environment.</p></article>
+</div></div></section>
+<section class="section" id="lab"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow" data-zh="价差试算">SPREAD CALCULATOR</div><h2 data-zh="算清一开一平。">Price the round trip.</h2></div><p data-zh="切换方向，拖动开平仓价差与成本，观察一组示例交易的盈亏。输入价差已经包含两腿成交所用的 Bid 或 Ask。">Change the direction and the fill prices to see how basis and costs move a hypothetical pair. The input prices include the Bid/Ask side of each fill.</p></div>
+<div class="lab-grid"><div class="chart"><div class="chart-top"><b data-zh="双腿执行流程">PAIR EXECUTION</b><span data-zh="流程示意">Process illustration</span></div><canvas id="basisChart" role="img" aria-label="Ascending execution diagram showing observe, pair, and exit" data-zh-aria="从观察到双腿配对与组合退出的向上流程图"></canvas><p class="chart-caption" data-zh="上升线表示执行步骤。试算盈亏见参数区。">The rising line shows execution steps. The calculator shows the actual example P/L.</p></div>
+<div class="lab-side"><h3 data-zh="组合试算参数">Pair inputs</h3><div class="mode" role="group" aria-label="Basis direction" data-zh-aria="价差方向"><button type="button" data-side="short" aria-pressed="true" data-zh="做空价差">Sell basis</button><button type="button" data-side="long" aria-pressed="false" data-zh="做多价差">Buy basis</button></div>
+<label class="slider" for="entry"><span data-zh="开仓价差 · 美元/盎司">Entry basis · USD/oz</span><output id="entryOut" for="entry"></output><input id="entry" type="range" min="5" max="45" value="25.0" step=".1"></label>
+<label class="slider" for="exit"><span data-zh="平仓价差 · 美元/盎司">Exit basis · USD/oz</span><output id="exitOut" for="exit"></output><input id="exit" type="range" min="5" max="45" value="23.4" step=".1"></label>
+<label class="slider" for="friction"><span data-zh="额外成本 · 美元/盎司">Extra cost · USD/oz</span><output id="frictionOut" for="friction"></output><input id="friction" type="range" min="0" max="3" value=".5" step=".05"></label>
+<div class="net"><span data-zh="示例净盈亏">Illustrative net P/L</span><b id="net" aria-live="polite"></b></div><p class="calc-note" data-zh="示例名义数量为 80 盎司。额外成本可用于模拟库存费、佣金或额外滑点。">Example: 80 hedged ounces. Use the extra-cost slider for swap, commission or extra slippage.</p>
+</div></div></div></section>
+
+<section class="section" id="risk"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow" data-zh="风险提示">RISK DISCLOSURE</div><h2 data-zh="双腿对冲仍会亏损。">Both legs still carry risk.</h2></div><p data-zh="页面的示意 K 线和上升流程线仅用于解释机制。历史观摩成交、模拟试算和流程图都不代表未来收益。">The illustrative candles and upward process line explain mechanics. Observed historical fills, calculator examples and diagrams do not represent future returns.</p></div>
+<div class="risk-note" data-zh="黄金现货和黄金期货 CFD 是杠杆产品。价差可能持续反向扩大，浮亏和保证金压力可能导致被强制平仓。资金有损失风险。">Spot gold and gold futures CFDs are leveraged products. An adverse basis move can persist, and margin pressure can force liquidation. Capital is at risk.</div>
+<div class="info-grid risk-grid">
+<article class="info-card"><h3 data-zh="价差与保证金">Basis and margin</h3><p data-zh="两腿方向相反仍可能同时产生净亏损。保证金通常按券商规定计算，不能预设抵扣。1 倍档只是本 EA 的仓位倍率，并不代表券商账户杠杆。">Opposite legs can still produce a net loss. Broker margin rules apply and offsets should not be assumed. A 1× sizing setting does not define account leverage.</p></article>
+<article class="info-card"><h3 data-zh="滑点、库存费与换月费用">Slippage, financing and roll costs</h3><p data-zh="双腿开平都会受点差与滑点影响，跨日可能产生库存费。换月、结算价差或费用可能改变组合盈亏，实际费用取决于账户和合约规格。">Both legs incur bid–ask spreads and may slip. Overnight financing, rollover and settlement adjustments can change net P/L. Costs depend on the account and contract.</p></article>
+<article class="info-card"><h3 data-zh="单腿成交和报价中断">Legging and quote outages</h3><p data-zh="一腿完成后，另一腿可能拒绝、延迟或休市。EA 会暂停新开组并尝试处理残腿，网络中断、缺报价或券商无可用成交时，残腿会继续暴露。">One leg can fill while the other is rejected, delayed or closed for trading. The EA pauses new pairs and attempts recovery. A held leg can remain exposed during outages or unavailable execution.</p></article>
+<article class="info-card"><h3 data-zh="止损默认设置与验证范围">Loss limits and validation</h3><p data-zh="单组净亏损退出和最长持仓时限默认为 0，即关闭。使用前应根据实际风险承受能力核对设置。完整的同券商双腿报价回放和柜台成交验证仍未完成。">The per-pair net loss exit and maximum holding-time settings default to 0, which disables them. Review the settings for the risk you can bear. Full broker-matched quote replay and live execution validation are pending.</p></article>
+</div></div></section>
+<section class="section" id="proof"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow" data-zh="验证与使用">VERIFICATION AND USE</div><h2 data-zh="从成交还原到验证。">From statement to test.</h2></div><p data-zh="复刻以可核对的成交行为为基础。开仓阈值仍需使用同券商、同合约的同步报价验证。">The reconstruction uses observed execution patterns. Entry thresholds are testable hypotheses and need time-aligned broker quotes for validation.</p></div>
+<div class="proof">
+<article><h3 data-zh="核对合约规格">Check contract sizes</h3><p data-zh="核对券商交易品种及后缀、手数步长、每手盎司数和期货 CFD 到期日。">Confirm the exact broker symbols, lot steps, ounces per lot and the futures CFD expiry before testing.</p></article>
+<article><h3 data-zh="先用观察模式">Start in observation mode</h3><p data-zh="挂在一张 MT4 图表上，保持新开仓关闭，采集双腿同步报价后，再到模拟账户验证成交。">Attach to one MT4 chart, leave new entries disabled, and log aligned quotes before testing order execution on a demo account.</p></article>
+<article><h3 data-zh="核实两腿处理">Verify both legs</h3><p data-zh="补腿失败后优先处理残腿。MT4 内置测试器无法在一次回测中同时执行两品种的交易。">A rejected hedge order triggers recovery of the open leg. MT4’s built-in tester cannot execute both symbols in one run.</p></article>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>HUIYING QUANT</strong><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></div></footer>
+<script>
+(() => {
+  'use strict';
+  let language = 'en';
+  let side = 'short';
+  const strings = Array.from(document.querySelectorAll('[data-zh]'), node => [node,node.dataset.zh,node.textContent]);
+  const aria = Array.from(document.querySelectorAll('[data-zh-aria]'), node => [node,node.dataset.zhAria,node.getAttribute('aria-label')]);
+  const sliders = ['entry','exit','friction'].map(id => document.getElementById(id));
+  const amount = document.getElementById('net');
+  const chart = document.getElementById('basisChart');
+
+  const marketChart = document.getElementById('marketChart');
+  const marketQuote = document.getElementById('marketQuote');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let marketSide = 'spot';
+  let frame = 0;
+  let seed = 10847;
+  const markets = {
+    spot:{scale:1.65, start:3767, candles:[]},
+    basis:{scale:.47, start:26.15, candles:[]}
+  };
+  function noise() {
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296-.5;
+  }
+  function seedCandles(market) {
+    let previous=market.start;
+    for(let i=0;i<32;i++){
+      const open=previous;
+      const pace=Math.sin(i/5)*.63+.25;
+      const close=open+(pace+noise()*3.2)*market.scale;
+      const high=Math.max(open,close)+(.29+Math.abs(noise())*1.8)*market.scale;
+      const low=Math.min(open,close)-(.23+Math.abs(noise())*1.6)*market.scale;
+      market.candles.push({open,close,high,low});
+      previous=close;
+    }
+  }
+  Object.values(markets).forEach(seedCandles);
+  document.querySelectorAll('[data-market]').forEach(button=>button.addEventListener('click',()=>{
+    marketSide=button.dataset.market;
+    document.querySelectorAll('[data-market]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    drawMarket();
+  }));
+  function tickMarket() {
+    if(document.hidden || reducedMotion.matches) return;
+    frame++;
+    Object.values(markets).forEach(market=>{
+      let candle=market.candles.at(-1);
+      if(frame%6===0){
+        const next=candle.close;
+        candle={open:next,close:next,high:next,low:next};
+        market.candles.push(candle);
+        market.candles.shift();
+      }
+      candle.close+=(noise()*1.4+Math.sin(frame/8)*.12)*market.scale;
+      candle.high=Math.max(candle.high,candle.close+.12*market.scale);
+      candle.low=Math.min(candle.low,candle.close-.12*market.scale);
+    });
+    drawMarket();
+  }
+  function drawMarket() {
+    const W=marketChart.clientWidth,H=marketChart.clientHeight,D=Math.min(devicePixelRatio||1,2);
+    if(!W||!H) return;
+    const candles=markets[marketSide].candles;
+    const decimals=marketSide==='spot'?1:2;
+    const latest=candles.at(-1);
+    marketQuote.value=latest.close.toFixed(2);
+    marketChart.width=Math.round(W*D); marketChart.height=Math.round(H*D);
+    const c=marketChart.getContext('2d');
+    if(!c) return;
+    c.scale(D,D);
+    const L=13,R=W-(marketSide==='spot'?55:46),T=13,B=H-24;
+    const low=Math.min(...candles.map(row=>row.low)),high=Math.max(...candles.map(row=>row.high));
+    const range=high-low,floor=low-range*.09,ceil=high+range*.09;
+    const y=v=>T+(ceil-v)/(ceil-floor)*(B-T);
+    const step=(R-L)/candles.length;
+    c.textBaseline='middle';c.font='10px Consolas, monospace';c.lineWidth=1;
+    for(let i=0;i<=4;i++){
+      const py=Math.round(T+(B-T)*i/4)+.5;
+      c.strokeStyle='#303a33';c.beginPath();c.moveTo(L,py);c.lineTo(R,py);c.stroke();
+      c.fillStyle='#a4b0a6';c.fillText((ceil-(ceil-floor)*i/4).toFixed(decimals),R+7,py);
+    }
+    for(let i=0;i<=4;i++){
+      const px=Math.round(L+(R-L)*i/4)+.5;
+      c.strokeStyle='#29352e';c.beginPath();c.moveTo(px,T);c.lineTo(px,B);c.stroke();
+      if(i<4){c.fillStyle='#87968b';c.fillText(String(9+i).padStart(2,'0')+':00',px,B+13);}
+    }
+    candles.forEach(({open,close,high,low},i)=>{
+      const up=close>=open,x=L+step*(i+.5),bw=Math.min(step*.64,11);
+      c.strokeStyle=up?'#85c9ad':'#d78b78';c.beginPath();c.moveTo(x,y(high));c.lineTo(x,y(low));c.stroke();
+      c.fillStyle=up?'#66b998':'#bd715f';
+      c.fillRect(x-bw/2,Math.min(y(open),y(close)),bw,Math.max(1.5,Math.abs(y(open)-y(close))));
+    });
+    const py=y(latest.close);
+    c.setLineDash([3,4]);c.strokeStyle='#b49b61';c.beginPath();c.moveTo(L,py);c.lineTo(R,py);c.stroke();c.setLineDash([]);
+    c.fillStyle='#594930';c.fillRect(R+1,py-8,W-R-4,16);c.fillStyle='#ffe2a3';c.fillText(latest.close.toFixed(decimals),R+6,py);
+  }
+  if('ResizeObserver' in window) new ResizeObserver(drawMarket).observe(marketChart);
+  else addEventListener('resize',drawMarket);
+  drawMarket();
+  setInterval(tickMarket,900);
+
+  let stored;
+  try { stored = localStorage.getItem('huiying-basis-language-v2'); } catch {}
+  const requested = new URLSearchParams(location.search).get('lang');
+  switchLanguage(['zh','en'].includes(requested) ? requested : stored === 'zh' ? 'zh' : 'en');
+  document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click', () => {
+    switchLanguage(button.dataset.language);
+    try { localStorage.setItem('huiying-basis-language-v2',language); } catch {}
+    try { const url=new URL(location.href); url.searchParams.set('lang',language); history.replaceState(null,'',url); } catch {}
+  }));
+  document.querySelectorAll('[data-side]').forEach(button => button.addEventListener('click', () => {
+    side = button.dataset.side;
+    document.querySelectorAll('[data-side]').forEach(item => item.setAttribute('aria-pressed',String(item.dataset.side===side)));
+    render();
+  }));
+  sliders.forEach(slider => slider.addEventListener('input', render));
+  if ('ResizeObserver' in window) new ResizeObserver(render).observe(chart);
+  else addEventListener('resize', render);
+  function switchLanguage(value) {
+    language = value;
+    document.documentElement.lang = value==='en' ? 'en' : 'zh-CN';
+    document.title = value==='en' ? 'Huiying Quant · Gold Basis Strategy' : '汇鹰量化 · 黄金期现价差策略';
+    strings.forEach(([node,zh,en]) => { node.textContent = value==='en' ? en : zh; });
+    aria.forEach(([node,zh,en]) => node.setAttribute('aria-label',value==='en' ? en : zh));
+    document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.language===value)));
+    render();
+  }
+  function render() {
+    const [entry,exit,extra] = sliders.map(slider => Number(slider.value));
+    sliders.forEach(slider => {document.getElementById(slider.id+'Out').value=Number(slider.value).toFixed(2);});
+    const net = ((side==='short' ? entry-exit : exit-entry)-extra)*80;
+    amount.textContent = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',signDisplay:'always'}).format(Math.abs(net)<.005 ? 0 : net);
+    amount.classList.toggle('loss',net<-.005);
+    draw();
+  }
+  function draw() {
+    const W=chart.clientWidth,H=chart.clientHeight,D=Math.min(devicePixelRatio||1,2);
+    if(W<90||H<70) return;
+    chart.width=Math.round(W*D);chart.height=Math.round(H*D);
+    const c=chart.getContext('2d');
+    if(!c) return;
+    c.scale(D,D);
+    const L=12,R=W-12,T=13,B=H-17;
+    const X=f=>L+(R-L)*f,Y=f=>T+(B-T)*f;
+    const start={x:X(.017),y:Y(.884)};
+    const middle={x:X(.498),y:Y(.49)};
+    const finish={x:X(.977),y:Y(.111)};
+    function trace() {
+      c.moveTo(start.x,start.y);
+      c.bezierCurveTo(X(.18),Y(.85),X(.315),Y(.74),middle.x,middle.y);
+      c.bezierCurveTo(X(.681),Y(.24),X(.84),Y(.168),finish.x,finish.y);
+    }
+    for(let i=0;i<=5;i++){
+      const x=X(i/5),y=Y(i/5);
+      c.strokeStyle='#293630';
+      c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.stroke();
+      c.beginPath();c.moveTo(x,T);c.lineTo(x,B);c.stroke();
+    }
+    const g=c.createLinearGradient(0,T,0,B);
+    g.addColorStop(0,'#dcb86b52');g.addColorStop(.76,'#dcb86b1f');g.addColorStop(1,'#dcb86b07');
+    c.beginPath();trace();c.lineTo(finish.x,B);c.lineTo(start.x,B);c.closePath();
+    c.fillStyle=g;c.fill();
+
+    c.beginPath();trace();c.strokeStyle='#f0c676';c.lineWidth=2.7;c.lineCap='round';c.stroke();
+    c.beginPath();c.moveTo(finish.x-11,finish.y-3);c.lineTo(finish.x,finish.y);c.lineTo(finish.x-8,finish.y+7);c.stroke();
+    [start,middle].forEach(point=>{
+      c.beginPath();c.arc(point.x,point.y,4.2,0,Math.PI*2);
+      c.fillStyle='#8bd3bb';c.fill();
+    });
+    c.fillStyle='#c7cfc4';c.font='11px Consolas, "Microsoft YaHei", monospace';
+    c.textAlign='left';c.fillText(language==='en'?'OBSERVE':'观察',start.x,start.y+17);
+    c.fillText(language==='en'?'PAIR':'配对',middle.x+9,middle.y+15);
+    c.textAlign='right';c.fillText(language==='en'?'EXIT':'组合退出',finish.x,finish.y-9);
+    chart.dataset.rise=String(start.y-finish.y);
+    chart.dataset.run=String(finish.x-start.x);
+  }
+})();
+</script>
+</body>
+</html>
+
