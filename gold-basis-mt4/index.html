@@ -57,6 +57,24 @@
 .chart-caption{margin:8px 0;color:var(--muted);font-size:12px}
 .hero .secondary:last-child{color:#ddb084;border-color:#906846}
 @media(max-width:680px){.info-grid{grid-template-columns:1fr;gap:9px}.info-card{padding:15px 16px}.market-product{font-size:9px}.chart-caption{margin-top:3px}}
+
+/* Let the execution curve occupy the full plot, with a compact calculator. */
+#lab.section{padding-block:54px}
+#lab .section-head{margin-bottom:18px}
+#lab .chart{display:grid;grid-template-rows:auto 226px auto;align-content:start;gap:6px;padding:16px 17px 12px}
+#lab .chart canvas{height:226px;min-height:0}
+#lab .chart-caption{margin:0}
+#lab .lab-side{padding:17px 20px 19px}
+#lab .lab-side h3{margin-bottom:10px}
+#lab .mode{margin-bottom:12px}
+#lab .slider{margin-bottom:8px}
+#lab .net{margin-top:11px;padding-top:9px}
+@media(max-width:680px){
+  #lab.section{padding-block:36px}
+  #lab .chart{grid-template-rows:auto 164px auto;gap:5px;padding:13px 11px 10px}
+  #lab .chart canvas{height:164px}
+  #lab .lab-side{padding:14px 15px 15px}
+}
 </style>
 </head>
 <body id="top">
@@ -274,39 +292,44 @@
   }
   function draw() {
     const W=chart.clientWidth,H=chart.clientHeight,D=Math.min(devicePixelRatio||1,2);
-    if(!W||!H) return;
+    if(W<90||H<70) return;
     chart.width=Math.round(W*D);chart.height=Math.round(H*D);
     const c=chart.getContext('2d');
     if(!c) return;
     c.scale(D,D);
-    const L=18,R=W-18,T=19,B=H-29;
-    const run=Math.min(R-L-28,B-T-17);
-    if(run<=0) return;
-    const startX=(W-run)*.5,startY=(T+B+run)*.5;
-    const finishX=startX+run,finishY=startY-run;
+    const L=12,R=W-12,T=13,B=H-17;
+    const X=f=>L+(R-L)*f,Y=f=>T+(B-T)*f;
+    const start={x:X(.017),y:Y(.884)};
+    const middle={x:X(.498),y:Y(.49)};
+    const finish={x:X(.977),y:Y(.111)};
+    function trace() {
+      c.moveTo(start.x,start.y);
+      c.bezierCurveTo(X(.18),Y(.85),X(.315),Y(.74),middle.x,middle.y);
+      c.bezierCurveTo(X(.681),Y(.24),X(.84),Y(.168),finish.x,finish.y);
+    }
     for(let i=0;i<=5;i++){
-      const x=L+(R-L)*i/5,y=T+(B-T)*i/5;
-      c.strokeStyle='#26332e';
+      const x=X(i/5),y=Y(i/5);
+      c.strokeStyle='#293630';
       c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.stroke();
       c.beginPath();c.moveTo(x,T);c.lineTo(x,B);c.stroke();
     }
-    const g=c.createLinearGradient(startX,finishY,startX,B);
-    g.addColorStop(0,'#dcb86b51');g.addColorStop(1,'#dcb86b00');
-    c.beginPath();c.moveTo(startX,startY);c.lineTo(finishX,finishY);c.lineTo(finishX,B);c.lineTo(startX,B);c.closePath();
+    const g=c.createLinearGradient(0,T,0,B);
+    g.addColorStop(0,'#dcb86b52');g.addColorStop(.76,'#dcb86b1f');g.addColorStop(1,'#dcb86b07');
+    c.beginPath();trace();c.lineTo(finish.x,B);c.lineTo(start.x,B);c.closePath();
     c.fillStyle=g;c.fill();
-    c.beginPath();c.moveTo(startX,startY);c.lineTo(finishX,finishY);
-    c.lineWidth=2.5;c.strokeStyle='#edc67a';c.stroke();
-    c.beginPath();c.moveTo(finishX-11,finishY);c.lineTo(finishX,finishY);c.lineTo(finishX,finishY+11);c.stroke();
-    [0,.5].forEach(progress=>{
-      c.beginPath();c.arc(startX+run*progress,startY-run*progress,4,0,Math.PI*2);
-      c.fillStyle='#87cbb5';c.fill();
+
+    c.beginPath();trace();c.strokeStyle='#f0c676';c.lineWidth=2.7;c.lineCap='round';c.stroke();
+    c.beginPath();c.moveTo(finish.x-11,finish.y-3);c.lineTo(finish.x,finish.y);c.lineTo(finish.x-8,finish.y+7);c.stroke();
+    [start,middle].forEach(point=>{
+      c.beginPath();c.arc(point.x,point.y,4.2,0,Math.PI*2);
+      c.fillStyle='#8bd3bb';c.fill();
     });
-    c.fillStyle='#c3ccc1';c.font='11px Consolas, monospace';
-    c.textAlign='right';c.fillText(language==='en'?'OBSERVE':'观察',startX-7,startY+13);
-    c.textAlign='left';c.fillText(language==='en'?'PAIR':'配对',startX+run*.5+10,startY-run*.5+4);
-    c.textAlign='right';c.fillText(language==='en'?'EXIT':'组合退出',finishX,finishY-8);
-    chart.dataset.rise=String(startY-finishY);
-    chart.dataset.run=String(finishX-startX);
+    c.fillStyle='#c7cfc4';c.font='11px Consolas, "Microsoft YaHei", monospace';
+    c.textAlign='left';c.fillText(language==='en'?'OBSERVE':'观察',start.x,start.y+17);
+    c.fillText(language==='en'?'PAIR':'配对',middle.x+9,middle.y+15);
+    c.textAlign='right';c.fillText(language==='en'?'EXIT':'组合退出',finish.x,finish.y-9);
+    chart.dataset.rise=String(start.y-finish.y);
+    chart.dataset.run=String(finish.x-start.x);
   }
 })();
 </script>
